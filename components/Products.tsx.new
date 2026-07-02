@@ -1,0 +1,162 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { AdminProduct } from "../lib/products";
+import { defaultProductImage } from "../lib/products";
+import { getSupabaseClient } from "../lib/supabase";
+
+type ProductsProps = {
+  category?: string;
+};
+
+export default function Products({ category }: ProductsProps) {
+  const [products, setProducts] = useState<AdminProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadProducts() {
+      try {
+        const supabase = getSupabaseClient();
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .order("featured", { ascending: false })
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          throw new Error(error.message || "Unable to load products.");
+        }
+
+        if (!isMounted) {
+          return;
+        }
+
+        const records = (data as AdminProduct[]) || [];
+        const filteredProducts = category
+          ? records.filter((product) => product.category === category)
+          : records;
+
+        setProducts(filteredProducts);
+      } catch (error) {
+        if (isMounted) {
+          setProducts([]);
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadProducts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [category]);
+
+  return (
+    <section className="px-10 py-20 bg-[#111111]">
+      <h2 className="text-4xl font-bold text-center text-[#C9A227] mb-10">
+        {category
+          ? `${category.charAt(0).toUpperCase() + category.slice(1)} Collection`
+          : "Featured Products"}
+      </h2>
+
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={`skeleton-${index}`}
+              className="animate-pulse rounded-2xl bg-[#1a1a1a] p-5 shadow-lg"
+            >
+              <div className="h-60 rounded-xl bg-[#2a2a2a]" />
+              <div className="mt-4 h-6 w-3/4 rounded bg-[#2a2a2a]" />
+              <div className="mt-3 h-4 w-1/2 rounded bg-[#2a2a2a]" />
+              <div className="mt-5 h-12 rounded-xl bg-[#2a2a2a]" />
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {!loading && products.length === 0 ? (
+        <div className="rounded-2xl border border-[#2a2a2a] bg-[#1a1a1a] p-10 text-center text-gray-400">
+          No products available.
+        </div>
+      ) : null}
+
+      {!loading && products.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {products.map((product) => {
+            const mainImage = product.images?.[0] || defaultProductImage;
+            const stockStatus = product.stock > 0 ? "In Stock" : "Out of Stock";
+
+            return (
+              <div
+                key={product.id}
+                className="bg-[#1a1a1a] rounded-2xl p-5 shadow-lg hover:scale-105 duration-300"
+              >
+                <Link href={`/product/${product.id}`} className="block">
+                  <img
+                    src={mainImage}
+                    alt={product.name}
+                    className="rounded-xl w-full h-60 object-cover"
+                  />
+                </Link>
+
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <h3 className="text-2xl font-bold">
+                    {product.name}
+                  </h3>
+                  {product.featured ? (
+                    <span className="rounded-full bg-[#C9A227] px-3 py-1 text-xs font-semibold text-black">
+                      Featured
+                    </span>
+                  ) : null}
+                </div>
+
+                <p className="text-[#C9A227] text-xl font-semibold mt-2">
+                  ₹{product.price}
+                </p>
+
+                <p className="text-gray-400 mt-2">
+                  {product.brand}
+                </p>
+
+                <p className="text-gray-400 mt-2">
+                  {product.category}
+                </p>
+
+                <div className="mt-3 flex items-center justify-between text-sm">
+                  <span className={product.stock > 0 ? "text-green-400" : "text-red-400"}>
+                    {stockStatus}
+                  </span>
+                  <span className="text-gray-500">{product.stock} available</span>
+                </div>
+
+                <div className="mt-5 flex gap-3">
+                  <Link
+                    href={`/product/${product.id}`}
+                    className="flex-1 text-center bg-[#C9A227] text-black py-3 rounded-xl font-bold hover:bg-yellow-500 duration-300"
+                  >
+                    View Details
+                  </Link>
+                  <a
+                    href={`https://wa.me/919398239063?text=Hi, I'm interested in ${product.name} (₹${product.price})`}
+                    target="_blank"
+                    className="flex-1 text-center border border-[#C9A227] py-3 rounded-xl font-bold text-[#C9A227]"
+                  >
+                    Order
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+    </section>
+  );
+}
