@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import ProductForm from "@/components/admin/ProductForm";
 import ProductList from "@/components/admin/ProductList";
-import type { AdminProduct } from "@/lib/products";
+import type { AdminProduct } from "@/lib/types";
 import { getSupabaseClient } from "@/lib/supabase";
 
 export default function AdminProductsPage() {

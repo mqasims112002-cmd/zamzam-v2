@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { AdminProduct } from "../../lib/products";
-import { productCategories } from "../../lib/products";
+import type { AdminProduct } from "../../lib/types";
+import { productCategories } from "../../lib/types";
 
 type ProductListProps = {
   products: AdminProduct[];

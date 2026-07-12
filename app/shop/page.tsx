@@ -3,13 +3,13 @@ import Products from "../../components/Products";
 import Footer from "../../components/Footer";
 
 type ShopPageProps = {
-  searchParams: {
+  searchParams: Promise<{
     category?: string;
-  };
+  }>;
 };
 
-export default function ShopPage({ searchParams }: ShopPageProps) {
-  const category = searchParams.category;
+export default async function ShopPage({ searchParams }: ShopPageProps) {
+  const { category } = await searchParams;
 
   return (
     <main className="min-h-screen bg-[#111111] text-white">

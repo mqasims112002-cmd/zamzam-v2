@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { getSupabaseClient } from "../../lib/supabase";
-import type { AdminProduct } from "../../lib/products";
-import { productCategories } from "../../lib/products";
+import type { AdminProduct } from "../../lib/types";
+import { productCategories } from "../../lib/types";
 import ColourSelector from "./ColourSelector";
 import ImageUploader from "./ImageUploader";
 import SizeSelector from "./SizeSelector";
