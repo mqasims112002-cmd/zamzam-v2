@@ -3,9 +3,9 @@ import Link from "next/link";
 
 const categories = [
   {
-    name: "Shoes",
+    name: "Arba Chappals",
     image: "/images/shoes/shoes.png",
-    description: "Premium imported footwear.",
+    description: "Premium imported Arba Chappals.",
     href: "/shoes",
   },
   {

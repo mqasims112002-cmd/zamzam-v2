@@ -72,7 +72,7 @@ export default function Products({ category }: ProductsProps) {
     };
   }, []);
 
-  // Compute unique brands from loaded products dynamically
+  // Compute unique brands dynamically
   const uniqueBrands = useMemo(() => {
     const brandsSet = new Set(
       allProducts.map((p) => p.brand?.trim()).filter(Boolean)
@@ -154,6 +154,12 @@ export default function Products({ category }: ProductsProps) {
     selectedStock !== "all" ||
     sortBy !== "newest";
 
+  // Category title display helper
+  const getCategoryTitle = (cat: string) => {
+    if (cat === "shoes") return "Arba Chappals";
+    return cat.charAt(0).toUpperCase() + cat.slice(1);
+  };
+
   return (
     <section className="bg-black px-6 py-20 md:px-10 relative overflow-hidden">
       {/* subtle ambient background glow */}
@@ -162,7 +168,7 @@ export default function Products({ category }: ProductsProps) {
       <div className="max-w-7xl mx-auto relative z-10">
         <h2 className="mb-12 text-center text-4xl font-bold tracking-tight text-white">
           {category
-            ? `${category.charAt(0).toUpperCase() + category.slice(1)} Collection`
+            ? `${getCategoryTitle(category)} Collection`
             : "Store Catalog"}
         </h2>
 
@@ -314,6 +320,8 @@ export default function Products({ category }: ProductsProps) {
             {products.map((product) => {
               const mainImage =
                 product.images?.[0] || defaultProductImage;
+              const displayCategory =
+                product.category === "shoes" ? "Arba Chappals" : product.category;
 
               return (
                 <div
@@ -343,7 +351,7 @@ export default function Products({ category }: ProductsProps) {
                       {/* Brand and category */}
                       <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-neutral-500 font-bold">
                         <span>{product.brand || "Zam Zam"}</span>
-                        <span>{product.category}</span>
+                        <span className="capitalize">{displayCategory}</span>
                       </div>
 
                       {/* Name */}
@@ -381,9 +389,8 @@ export default function Products({ category }: ProductsProps) {
                       {/* Action buttons */}
                       <div className="mt-5 flex gap-3">
                         <Link
-                          href={`/product/[id]`}
-                          as={`/product/${product.id}`}
-                          className="flex-1 rounded-xl bg-gradient-to-r from-[#C9A227] to-[#AA7C11] py-3 text-center text-xs font-bold text-black shadow-md hover:scale-[1.02] hover:shadow-[0_4px_15px_rgba(201,162,39,0.3)] transition-all duration-300 animate-duration-300"
+                          href={`/product/${product.id}`}
+                          className="flex-1 rounded-xl bg-gradient-to-r from-[#C9A227] to-[#AA7C11] py-3 text-center text-xs font-bold text-black shadow-md hover:scale-[1.02] hover:shadow-[0_4px_15px_rgba(201,162,39,0.3)] transition-all duration-300"
                         >
                           View Details
                         </Link>

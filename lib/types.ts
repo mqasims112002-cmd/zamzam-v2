@@ -14,7 +14,7 @@ export type AdminProduct = {
 };
 
 export const productCategories = [
-  { value: "shoes", label: "Shoes" },
+  { value: "shoes", label: "Arba Chappals" },
   { value: "clothing", label: "Clothing" },
   { value: "accessories", label: "Accessories" },
   { value: "cosmetics", label: "Cosmetics" },

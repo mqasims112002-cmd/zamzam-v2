@@ -36,7 +36,7 @@ export default function Hero() {
           </div>
 
           <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] text-white">
-            Premium Shoes,
+            Premium Arba Chappals,
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F5E5C9] to-[#AA7C11] filter drop-shadow-[0_2px_10px_rgba(201,162,39,0.15)]">
               Clothing &amp; Accessories
@@ -45,7 +45,7 @@ export default function Hero() {
 
           <p className="mt-8 text-neutral-400 text-base sm:text-lg leading-relaxed font-light">
             Step into a world of ultimate refinement. Zam Zam Collection curates
-            a bespoke selection of premium shoes, exquisite clothing, statement
+            a bespoke selection of premium Arba Chappals, exquisite clothing, statement
             accessories, cosmetics, and perfumes—crafted for those who demand
             distinction and luxury.
           </p>
@@ -103,7 +103,7 @@ export default function Hero() {
             <div className="relative rounded-3xl overflow-hidden bg-neutral-950">
               <Image
                 src="/images/shoes/shoes.png"
-                alt="Premium Shoes Showcase"
+                alt="Premium Arba Chappals Showcase"
                 width={650}
                 height={650}
                 priority

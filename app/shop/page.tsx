@@ -11,20 +11,22 @@ type ShopPageProps = {
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   const { category } = await searchParams;
 
+  const displayCategory = category === "shoes" ? "Arba Chappals" : category;
+
   return (
     <main className="min-h-screen bg-[#111111] text-white">
       <Header />
 
       <section className="py-16 text-center">
         <h1 className="text-5xl font-bold text-[#C9A227]">
-          {category
-            ? `${category.charAt(0).toUpperCase() + category.slice(1)} Collection`
+          {displayCategory
+            ? `${displayCategory.charAt(0).toUpperCase() + displayCategory.slice(1)} Collection`
             : "Shop"}
         </h1>
 
         <p className="mt-4 text-gray-400">
-          {category
-            ? `Browse our ${category} collection.`
+          {displayCategory
+            ? `Browse our ${displayCategory.toLowerCase()} collection.`
             : "Browse all our premium collections."}
         </p>
       </section>

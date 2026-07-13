@@ -34,6 +34,8 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
     (selectedColor ? `, Color: ${selectedColor}` : "") +
     (selectedSize ? `, Size: ${selectedSize}` : "");
 
+  const displayCategory = product.category === "shoes" ? "Arba Chappals" : product.category;
+
   return (
     <main className="min-h-screen bg-black text-white flex flex-col justify-between">
       <Header />
@@ -85,8 +87,8 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
         {/* Right Side: Product Details Info */}
         <div className="flex flex-col lg:sticky lg:top-28 gap-6 w-full">
           {/* Category Tag */}
-          <span className="w-fit bg-[#C9A227]/10 border border-[#C9A227]/30 text-[#C9A227] text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">
-            {product.category}
+          <span className="w-fit bg-[#C9A227]/10 border border-[#C9A227]/30 text-[#C9A227] text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full capitalize">
+            {displayCategory}
           </span>
 
           <div>
