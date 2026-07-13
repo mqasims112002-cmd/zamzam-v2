@@ -18,7 +18,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-1 font-semibold text-[#C9A227] hover:text-yellow-400 transition-colors duration-300 relative py-0.5"
           >
-            Qasim
+            Qasim Web Studio
             {/* Smooth gold underline transition on hover */}
             <span className="absolute bottom-0 left-0 w-full h-[1px] bg-yellow-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
 

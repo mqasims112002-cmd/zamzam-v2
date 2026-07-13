@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import type { AdminProduct } from "../lib/types";
 import { defaultProductImage, productCategories } from "../lib/types";
@@ -161,19 +162,19 @@ export default function Products({ category }: ProductsProps) {
   };
 
   return (
-    <section className="bg-black px-6 py-20 md:px-10 relative overflow-hidden">
+    <section className="bg-black px-4 sm:px-6 py-16 md:py-20 md:px-10 relative overflow-hidden">
       {/* subtle ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#C9A227]/5 blur-[130px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <h2 className="mb-12 text-center text-4xl font-bold tracking-tight text-white">
+        <h2 className="mb-8 md:mb-12 text-center text-3xl sm:text-4xl font-bold tracking-tight text-white">
           {category
             ? `${getCategoryTitle(category)} Collection`
             : "Store Catalog"}
         </h2>
 
         {/* Premium search and filter panel */}
-        <div className="mb-12 rounded-2xl border border-neutral-900 bg-neutral-950 p-6 shadow-xl space-y-6">
+        <div className="mb-10 md:mb-12 rounded-2xl border border-neutral-900 bg-neutral-950 p-4 sm:p-6 shadow-xl space-y-4 sm:space-y-6">
           <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
             {/* Search Input with SVG Icon */}
             <div className="relative w-full lg:flex-1">
@@ -298,7 +299,7 @@ export default function Products({ category }: ProductsProps) {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, index) => (
               <div
                 key={index}
@@ -316,7 +317,7 @@ export default function Products({ category }: ProductsProps) {
             No products match your current search criteria.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
             {products.map((product) => {
               const mainImage =
                 product.images?.[0] || defaultProductImage;
@@ -337,11 +338,14 @@ export default function Products({ category }: ProductsProps) {
                     )}
 
                     {/* Product image */}
-                    <Link href={`/product/${product.id}`} className="block w-full h-full">
-                      <img
+                    <Link href={`/product/${product.id}`} className="block w-full h-full relative">
+                      <Image
                         src={mainImage}
                         alt={product.name}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        priority={product.featured}
                       />
                     </Link>
                   </div>
@@ -386,8 +390,8 @@ export default function Products({ category }: ProductsProps) {
                         </span>
                       </div>
 
-                      {/* Action buttons */}
-                      <div className="mt-5 flex gap-3">
+                      {/* Action buttons - Stack vertically on extra-small mobile viewports */}
+                      <div className="mt-5 flex flex-col sm:flex-row gap-2 sm:gap-3">
                         <Link
                           href={`/product/${product.id}`}
                           className="flex-1 rounded-xl bg-gradient-to-r from-[#C9A227] to-[#AA7C11] py-3 text-center text-xs font-bold text-black shadow-md hover:scale-[1.02] hover:shadow-[0_4px_15px_rgba(201,162,39,0.3)] transition-all duration-300"
@@ -399,7 +403,7 @@ export default function Products({ category }: ProductsProps) {
                           href={`https://wa.me/919398239063?text=Hi, I'm interested in ${product.name} (₹${product.price})`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 rounded-xl border border-[#C9A227] py-3 text-center text-xs font-bold text-[#C9A227] hover:bg-[#C9A227]/10 hover:scale-[1.02] hover:text-white transition-all duration-300"
+                          className="flex-1 rounded-xl border border-[#C9A227] py-3 text-center text-xs font-bold text-[#C9A227] hover:bg-[#C9A227]/10 hover:scale-[1.02] hover:text-white transition-all duration-300 cursor-pointer"
                         >
                           Order
                         </a>

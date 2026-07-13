@@ -40,16 +40,18 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
     <main className="min-h-screen bg-black text-white flex flex-col justify-between">
       <Header />
 
-      <section className="max-w-7xl mx-auto px-6 py-12 lg:py-20 grid lg:grid-cols-2 gap-12 xl:gap-16 items-start relative z-10 w-full">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 lg:py-20 grid lg:grid-cols-2 gap-8 lg:gap-16 items-start relative z-10 w-full">
         {/* Left Side: Product Gallery */}
-        <div className="flex flex-col gap-6 w-full">
+        <div className="flex flex-col gap-4 sm:gap-6 w-full">
           {/* Main Image View */}
-          <div className="relative overflow-hidden rounded-3xl p-[1px] bg-gradient-to-tr from-neutral-800/80 via-neutral-900 to-[#C9A227]/40 shadow-2xl h-[400px] sm:h-[550px] w-full flex items-center justify-center bg-neutral-950">
+          <div className="relative overflow-hidden rounded-3xl p-[1px] bg-gradient-to-tr from-neutral-800/80 via-neutral-900 to-[#C9A227]/40 shadow-2xl h-[300px] sm:h-[450px] lg:h-[550px] w-full flex items-center justify-center bg-neutral-950">
             <div className="relative w-full h-full rounded-3xl overflow-hidden flex items-center justify-center">
-              <img
+              <Image
                 src={activeImage}
                 alt={product.name}
-                className={`max-w-full max-h-full object-contain rounded-3xl p-4 transition-opacity duration-300 ${
+                fill
+                priority
+                className={`object-contain p-4 rounded-3xl transition-opacity duration-300 ${
                   isFading ? "opacity-0" : "opacity-100"
                 }`}
               />
@@ -58,7 +60,7 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
 
           {/* Thumbnails list */}
           {allImages.length > 1 && (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               {allImages.map((imageUrl, index) => {
                 const isActive = imageUrl === activeImage;
 
@@ -66,16 +68,18 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
                   <button
                     key={`${imageUrl}-${index}`}
                     onClick={() => handleThumbnailClick(imageUrl)}
-                    className={`relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-950 transition-all duration-300 ${
+                    className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-neutral-950 transition-all duration-300 ${
                       isActive
                         ? "border-2 border-[#C9A227] scale-105 shadow-[0_0_15px_rgba(201,162,39,0.3)]"
                         : "border border-neutral-900 opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img
+                    <Image
                       src={imageUrl}
                       alt={`${product.name} thumbnail ${index + 1}`}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="80px"
+                      className="object-cover"
                     />
                   </button>
                 );
@@ -85,7 +89,7 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
         </div>
 
         {/* Right Side: Product Details Info */}
-        <div className="flex flex-col lg:sticky lg:top-28 gap-6 w-full">
+        <div className="flex flex-col lg:sticky lg:top-28 gap-5 sm:gap-6 w-full mt-4 lg:mt-0">
           {/* Category Tag */}
           <span className="w-fit bg-[#C9A227]/10 border border-[#C9A227]/30 text-[#C9A227] text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full capitalize">
             {displayCategory}
@@ -93,7 +97,7 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
 
           <div>
             {/* Product Name */}
-            <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
               {product.name}
             </h1>
 
@@ -106,7 +110,7 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
           </div>
 
           {/* Price */}
-          <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F5E5C9] to-[#AA7C11] w-fit">
+          <div className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F5E5C9] to-[#AA7C11] w-fit">
             ₹{product.price}
           </div>
 
@@ -140,7 +144,7 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
                     <button
                       key={color}
                       onClick={() => setSelectedColor(color)}
-                      className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all duration-300 ${
+                      className={`px-4 py-2.5 text-xs font-semibold rounded-full border transition-all duration-300 min-h-[44px] flex items-center justify-center ${
                         isSelected
                           ? "border-[#C9A227] bg-[#C9A227]/10 text-[#C9A227] shadow-[0_0_10px_rgba(201,162,39,0.2)]"
                           : "border-neutral-800 bg-neutral-950/60 text-neutral-400 hover:border-neutral-700 hover:text-white"
@@ -168,10 +172,10 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
                     <button
                       key={size}
                       onClick={() => setSelectedSize(size)}
-                      className={`px-4 py-2.5 text-xs font-bold rounded-lg border transition-all duration-300 min-w-[50px] ${
+                      className={`px-4 py-2.5 text-xs font-bold rounded-lg border transition-all duration-300 min-w-[50px] min-h-[44px] flex items-center justify-center ${
                         isSelected
                           ? "border-[#C9A227] bg-[#C9A227]/10 text-[#C9A227] shadow-[0_0_10px_rgba(201,162,39,0.2)]"
-                          : "border-neutral-800 bg-neutral-950/60 text-neutral-400 hover:border-neutral-700 hover:text-white"
+                          : "border-neutral-800 bg-[#111] text-neutral-400 hover:border-neutral-700 hover:text-white"
                       }`}
                     >
                       {size}
@@ -183,29 +187,29 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
           )}
 
           {/* Description card */}
-          <div className="rounded-2xl border border-neutral-900 bg-neutral-950/50 p-6 shadow-inner hover:border-neutral-800/80 transition-all duration-300">
+          <div className="rounded-2xl border border-neutral-900 bg-neutral-950/50 p-5 sm:p-6 shadow-inner hover:border-neutral-800/80 transition-all duration-300">
             <span className="text-xs uppercase tracking-widest text-neutral-400 font-bold block mb-3">
               Product Story
             </span>
-            <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-light whitespace-pre-line">
+            <p className="text-neutral-400 text-sm leading-relaxed font-light whitespace-pre-line">
               {product.description || "No description provided."}
             </p>
           </div>
 
           {/* Sticky/Checkout options */}
-          <div className="flex flex-col gap-4 mt-4">
+          <div className="flex flex-col gap-3.5 mt-2">
             <a
               href={`https://wa.me/919398239063?text=${encodeURIComponent(waText)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-4 bg-gradient-to-r from-[#C9A227] to-[#AA7C11] text-black font-extrabold rounded-xl text-center shadow-[0_4px_20px_rgba(201,162,39,0.25)] hover:shadow-[0_4px_30px_rgba(201,162,39,0.5)] hover:scale-[1.02] transition-all duration-300 block"
+              className="w-full py-4 bg-gradient-to-r from-[#C9A227] to-[#AA7C11] text-black font-extrabold rounded-xl text-center shadow-[0_4px_20px_rgba(201,162,39,0.25)] hover:shadow-[0_4px_30px_rgba(201,162,39,0.5)] hover:scale-[1.02] transition-all duration-300 block text-sm"
             >
               Order on WhatsApp
             </a>
 
             <Link
               href="/shop"
-              className="w-full py-4 border border-neutral-800 text-neutral-400 font-semibold rounded-xl text-center hover:bg-neutral-900/60 hover:text-white hover:scale-[1.02] transition-all duration-300 block"
+              className="w-full py-4 border border-neutral-800 text-neutral-400 font-semibold rounded-xl text-center hover:bg-neutral-900/60 hover:text-white hover:scale-[1.02] transition-all duration-300 block text-sm"
             >
               Back to Shop
             </Link>
